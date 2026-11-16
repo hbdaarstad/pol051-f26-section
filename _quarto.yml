@@ -4,11 +4,7 @@ project:
   render:
     - "**/*.qmd"
     - "!files/**"
-    - "!ae/files/**"
-    - "!labs/**"
-    - "!supplemental/data-gen.qmd"
-    - "!supplemental/models.qmd"
-    - "!supplemental/hypothesis-tests.qmd"
+
   resources:
     - data/
     - files/
@@ -89,7 +85,7 @@ website:
             text: "Week 5"
           - href: weeks/week-6.qmd
             text: "Week 6"
-          - href: weeks/coming-soon-weeks.qmd
+          - href: weeks/week-7.qmd
             text: "Week 7"
           - href: weeks/coming-soon-weeks.qmd
             text: "Week 8"
@@ -105,12 +101,8 @@ website:
             text: Data Visualization (ggplot2)
           - href: supplemental/data-wrangling.qmd
             text: Data Wrangling (ggplot2)
-          - href: supplemental/coming-soon-code.qmd
-            text: Correlation
-          - href: supplemental/coming-soon-code.qmd
+          - href: supplemental/models.qmd
             text: Linear Regression Models
-          - href: supplemental/coming-soon-code.qmd
-            text: Extra Materials
 
 format:
   html:

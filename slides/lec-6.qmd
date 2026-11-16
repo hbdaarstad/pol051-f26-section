@@ -119,23 +119,6 @@ What about this example? Democratic institutions reduce the incidence of interst
 
 ## \# The problem with causality {.center background-color="#dc354a"}
 
-## Not obvious: education and earnings
-
-::::: columns
-::: {.column width="50%"}
--   Positive correlation between education and earnings, yet
--   People who are already wealthy (or likely to become wealthy) get more education than people who are not wealthy
--   In other words: people **self-select** into education levels
-:::
-
-::: {.column width="50%"}
-```{r}
-knitr::include_graphics("img/education.png")
-```
-:::
-:::::
-
-
 ## The trouble with causality
 
 . . .
@@ -243,7 +226,6 @@ But China and the US are different in so many ways! They are not good **counterf
 . . .
 
 We will see *exactly why* this is a problem in the following weeks
-
 
 ## Example: ideology
 

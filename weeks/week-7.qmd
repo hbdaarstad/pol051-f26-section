@@ -5,30 +5,20 @@ editor: visual
 ---
 
 ::: callout-important
-PRESENTATION - Mon, July 27
-
-PROJECT DUE - Wed, July 29
+NO-IN PERSON SECTION THIS WEEK
 :::
 
 ## Prepare
 
-Prepare for your presentation Monday and your project due Wednesday.
+Ordinary Least Squares (OLS) Regression: <https://soc.utah.edu/sociology3112/regression.php>
 
-## Participate
+or
 
-No lectures
+<https://statisticsbyjim.com/regression/least-squares-regression-line/#google_vignette>
 
-## Practice
+## Lectures
 
-No application exercises
-
-## Perform
-
-No lab
-
-# We made it!!
-
-![](/weeks/images/pwhl-montreal-maureen-murphy.gif)
+🖥️ [Lecture 7 : Modeling I](/slides/lec-7.html)
 
 <br><br>
 

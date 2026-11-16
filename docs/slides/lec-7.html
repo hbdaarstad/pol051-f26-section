@@ -10,8 +10,8 @@
   <meta name="generator" content="quarto-1.6.42">
 
   <meta name="author" content="Haley Daarstad">
-  <meta name="dcterms.date" content="2026-11-06">
-  <title>POL 051 A04, A05, &amp; A06 - Fall 2026 – Modeling I</title>
+  <meta name="dcterms.date" content="2026-11-16">
+  <title>POL 051 A04, A05, &amp; A06 - Fall 2026 – Modeling</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -189,7 +189,7 @@
   </style>
   <script src="../site_libs/kePrint-0.0.1/kePrint.js"></script>
   <link href="../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
-<meta property="og:title" content="Modeling I – POL 051 A04, A05, &amp; A06 - Fall 2026">
+<meta property="og:title" content="Modeling – POL 051 A04, A05, &amp; A06 - Fall 2026">
 <meta property="og:description" content="POL51">
 <meta property="og:site_name" content="POL 051 A04, A05, &amp; A06 - Fall 2026">
 </head>
@@ -198,7 +198,7 @@
     <div class="slides">
 
 <section id="title-slide" data-background-color="#dc354a" data-background-image="img/dubois-spiral-2.png" data-background-position="right" data-background-size="contain" class="quarto-title-block center">
-  <h1 class="title">Modeling I</h1>
+  <h1 class="title">Modeling</h1>
   <p class="subtitle">POL51</p>
 
 <div class="quarto-title-authors">
@@ -212,281 +212,16 @@ Haley Daarstad
     </div>
 </div>
 
-  <p class="date">November 6, 2026</p>
+  <p class="date">November 16, 2026</p>
 </section>
-<section>
 <section id="plan-for-today" class="title-slide slide level1 center" data-background-color="#dc354a">
 <h1>Plan for today</h1>
-<p>Correlations</p>
-<div class="fragment">
 <p>Models and lines</p>
-</div>
 <div class="fragment">
 <p>Fitting models</p>
 </div>
 </section>
-<section id="patterns-in-the-data" class="slide level2">
-<h2>Patterns in the data</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li class="fragment">So far: wrangling and visualizing data</li>
-<li class="fragment">Looking for <strong>patterns</strong> (hopefully real)</li>
-<li class="fragment">Examples?</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/pattern.jpeg" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-</section>
-<section id="patterns-and-correlations" class="slide level2">
-<h2>Patterns and correlations</h2>
 
-<img data-src="img/correlation.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>A useful way to talk about these patterns is in terms of <strong>correlations</strong></p>
-<div class="fragment">
-<p>When we see a pattern between two (or more) variables, we say they are <strong>correlated</strong>; when we don’t see one, we say they are <strong>uncorrelated</strong></p>
-</div>
-<div class="fragment">
-<p>Correlations can be <strong>strong</strong> or <strong>weak</strong>, <strong>positive</strong> or <strong>negative</strong></p>
-</div>
-</section>
-<section id="correlations-strength" class="slide level2">
-<h2>Correlations: strength</h2>
-<p>When two variables “move together”, the correlation is <strong>strong</strong></p>
-<p>When they don’t “move together”, the correlation is <strong>weak</strong></p>
-
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-3-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
-<section id="correlations-strength-1" class="slide level2">
-<h2>Correlations: strength</h2>
-<p>Better heuristic: knowing about one variable tells you <em>something</em> about the other</p>
-<div class="fragment">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>Strong</strong>: if you know how a county voted in 2012, you have a good guess for 2016</p>
-<p><strong>Weak</strong>: if you know a county’s average commute time, you know almost nothing about how it votes</p>
-</div><div class="column" style="width:50%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-</div>
-</section>
-<section id="correlation-strength" class="slide level2">
-<h2>Correlation: strength</h2>
-<p>We also talk (informally) about correlations that include <strong>categorical</strong> variables</p>
-<p>Big gaps between groups <span class="math inline">\(\rightarrow\)</span> correlated</p>
-<div class="fragment">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="correlation-direction" class="slide level2">
-<h2>Correlation: direction</h2>
-<p>➕: When two variables move “in the same direction”</p>
-<p>➖: When two variables move “in opposite directions”</p>
-
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
-
-<section id="quantifying-correlation" class="slide level2">
-<h2>Quantifying correlation</h2>
-<p>When the two variables are continuous, we can quantify the correlation</p>
-<p><span class="math display">\[r =
-  \frac{ \sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y}) }{\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2\sum_{i=1}^{n}(y_i-\bar{y})^2}}\]</span></p>
-<div class="fragment">
-<p>Correlation coefficient, <strong>r</strong>:</p>
-<p>ranges from -1 to 1,</p>
-<p>perfectly correlated = 1 or -1,</p>
-<p>perfectly uncorrelated = 0</p>
-</div>
-<div class="fragment">
-<p>All of the movement is here: <span class="math inline">\(\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})\)</span></p>
-</div>
-</section>
-<section id="quantifying-correlation-1" class="slide level2">
-<h2>Quantifying correlation</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top" data-quarto-postprocess="true">
-<thead>
-<tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">age</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">\(\overline{age}\)</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">\(\ age_{i} - \overline{age}\)</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">child</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">\(\overline{child}\)</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">\(\ child_{i} - \overline{child}\)</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">product</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">35</td>
-<td style="text-align: right;">49.16</td>
-<td style="text-align: right;">-14.16</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">1.85</td>
-<td style="text-align: right;">1.15</td>
-<td style="text-align: right;">-16.25</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">48</td>
-<td style="text-align: right;">49.16</td>
-<td style="text-align: right;">-1.16</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1.85</td>
-<td style="text-align: right;">-0.85</td>
-<td style="text-align: right;">0.98</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">49.16</td>
-<td style="text-align: right;">14.84</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">1.85</td>
-<td style="text-align: right;">2.15</td>
-<td style="text-align: right;">31.88</td>
-</tr>
-</tbody>
-</table>
-
-
-</div>
-</div>
-<p><span class="math display">\[\sum_{i=1}^{n}(age_i-\overline{age})(child_i-\overline{child})\]</span></p>
-<div class="fragment">
-<p>Lots of big, positive <strong>products</strong> <span class="math inline">\(\rightarrow\)</span> strong <strong>positive correlation</strong></p>
-</div>
-<div class="fragment">
-<p>Lots of big, negative <strong>products</strong> <span class="math inline">\(\rightarrow\)</span> strong <strong>negative correlation</strong></p>
-</div>
-<div class="fragment">
-<p>A mix of positive and negative <strong>products</strong> <span class="math inline">\(\rightarrow\)</span> <strong>weak</strong> correlation</p>
-</div>
-</section>
-<section id="interpreting-the-coefficient" class="slide level2">
-<h2>Interpreting the coefficient</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Correlation coefficient</th>
-<th style="text-align: left;">Rough meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">+/- 0.1 - 0.3</td>
-<td style="text-align: left;">Modest</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">+/- 0.3 - 0.5</td>
-<td style="text-align: left;">Moderate</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">+/- 0.5 - 0.8</td>
-<td style="text-align: left;">Strong</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">+/- 0.8 - 0.9</td>
-<td style="text-align: left;">Very strong</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="lec-7_files/figure-revealjs/correlation-grid-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-</section></section>
-<section>
-<section id="guess-the-correlation" class="title-slide slide level1 center">
-<h1><a href="http://guessthecorrelation.com">Guess the correlation</a></h1>
-
-</section>
-<section id="correlation-coefficient-just-a-number" class="slide level2">
-<h2>Correlation coefficient: just a number</h2>
-<div class="fragment">
-<p>It’s useful in a <strong>narrow</strong> range of situations</p>
-</div>
-<div class="fragment">
-<p>The underlying <strong>concepts</strong> are more broadly applicable</p>
-</div>
-<div class="fragment">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="lightable-material lightable-striped lightable-hover caption-top" data-quarto-postprocess="true" style="font-family: &quot;Source Sans Pro&quot;, helvetica, sans-serif; margin-left: auto; margin-right: auto;">
-<thead>
-<tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Strength</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Direction</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Strong</td>
-<td style="text-align: left;">Positive</td>
-<td style="text-align: left;">As X goes up, Y goes up *a lot*</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Strong</td>
-<td style="text-align: left;">Negative</td>
-<td style="text-align: left;">As X goes up, Y goes down *a lot*</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Weak</td>
-<td style="text-align: left;">Positve</td>
-<td style="text-align: left;">As X goes up, Y goes up *a little*</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Weak</td>
-<td style="text-align: left;">Negative</td>
-<td style="text-align: left;">As X goes up, Y goes down *a little*</td>
-</tr>
-</tbody>
-</table>
-
-
-</div>
-</div>
-</div>
-</section>
-<section id="our-turn-correlations" class="slide level2">
-<h2>🚨 Our turn: correlations 🚨</h2>
-<p>What do these pair-wise correlations from <code>elections</code> tell us?</p>
-
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-11-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section></section>
 <section>
 <section id="models" class="title-slide slide level1 center">
 <h1>Models</h1>
@@ -570,142 +305,6 @@ Haley Daarstad
 </div>
 </div>
 <p>Maybe you’ve seen some of these terms before; here’s what we will use</p>
-</section></section>
-<section>
-<section id="your-turn-identify-the-parts" class="title-slide slide level1 center">
-<h1>🚨Your turn🚨 Identify the parts</h1>
-<p>Identify the <strong>treatment</strong> and the <strong>outcome</strong> in each example below:</p>
-<ul>
-<li class="fragment"><p>A car company wants to know how changing the weight of a car will impact its fuel efficiency</p></li>
-<li class="fragment"><p>A pollster wants to predict vote choice in a county based on race, income, past voting</p></li>
-<li class="fragment"><p>Does having a friend vote make you more likely to vote?</p></li>
-</ul>
-</section>
-<section id="model-cars" class="slide level2">
-<h2>Model cars</h2>
-<p>Say we want to model how changing a car’s <span class="blue">weight</span> (treatment) affects its <span class="red">fuel efficiency</span> (outcome)</p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top" data-quarto-postprocess="true">
-<caption>Sample from mtcars</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">mpg</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">cyl</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">disp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">hp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">drat</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">wt</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">qsec</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">vs</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">am</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">gear</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">carb</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Mazda RX4</td>
-<td style="text-align: right;">21.0</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">160</td>
-<td style="text-align: right;">110</td>
-<td style="text-align: right;">3.90</td>
-<td style="text-align: right;">2.62</td>
-<td style="text-align: right;">16.46</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Mazda RX4 Wag</td>
-<td style="text-align: right;">21.0</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">160</td>
-<td style="text-align: right;">110</td>
-<td style="text-align: right;">3.90</td>
-<td style="text-align: right;">2.88</td>
-<td style="text-align: right;">17.02</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Datsun 710</td>
-<td style="text-align: right;">22.8</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">108</td>
-<td style="text-align: right;">93</td>
-<td style="text-align: right;">3.85</td>
-<td style="text-align: right;">2.32</td>
-<td style="text-align: right;">18.61</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Hornet 4 Drive</td>
-<td style="text-align: right;">21.4</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">258</td>
-<td style="text-align: right;">110</td>
-<td style="text-align: right;">3.08</td>
-<td style="text-align: right;">3.21</td>
-<td style="text-align: right;">19.44</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Hornet Sportabout</td>
-<td style="text-align: right;">18.7</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">360</td>
-<td style="text-align: right;">175</td>
-<td style="text-align: right;">3.15</td>
-<td style="text-align: right;">3.44</td>
-<td style="text-align: right;">17.02</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">2</td>
-</tr>
-</tbody>
-</table>
-
-
-</div>
-</div>
-</section>
-<section id="modeling-weight-and-fuel-efficiency" class="slide level2">
-<h2>Modeling weight and fuel efficiency</h2>
-<p>Very strong, negative correlation (<strong>r</strong> = -.9)</p>
-
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-16-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
-<section id="why-a-model" class="slide level2">
-<h2>Why a model?</h2>
-<div class="fragment">
-<p>Graph + correlation just gives us direction and strength of relationship</p>
-</div>
-<div class="fragment">
-<p>What if we wanted to know what fuel efficiency to expect if a car weighs 3 tons, or 6.2?</p>
-</div>
-<div class="fragment">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-17-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
 </section>
 <section id="lines-as-models" class="slide level2">
 <h2>Lines as models</h2>
@@ -723,7 +322,7 @@ Haley Daarstad
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-18-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
+<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
 </figure>
 </div>
 </div>
@@ -741,7 +340,7 @@ Haley Daarstad
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-19-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
+<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
 </figure>
 </div>
 </div>
@@ -760,7 +359,7 @@ Haley Daarstad
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-20-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
+<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
 </figure>
 </div>
 </div>
@@ -776,7 +375,7 @@ Haley Daarstad
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-21-1.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
+<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-7-1.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
 </figure>
 </div>
 </div>
@@ -813,7 +412,7 @@ Haley Daarstad
 <section id="some-lines" class="slide level2">
 <h2>Some lines</h2>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-22-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="which-line-to-draw" class="slide level2">
 <h2>Which line to draw?</h2>
 <p>We could draw many lines through this data; which is “best”?</p>
@@ -822,7 +421,7 @@ Haley Daarstad
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-23-1.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
+<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-9-1.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
 </figure>
 </div>
 </div>
@@ -834,7 +433,7 @@ Haley Daarstad
 <p>We need to find the <strong>intercept</strong> (<span class="math inline">\(\beta_0\)</span>) and <strong>slope</strong> (<span class="math inline">\(\beta_1\)</span>) that will “fit” the data “well”</p>
 <p><span class="math inline">\(mpg_{i} = \beta_0 + \beta_1 \times weight_{i}\)</span></p>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-24-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="what-does-it-mean-to-fit-well" class="slide level2">
 <h2>What does it mean to “fit well”?</h2>
 <div class="columns">
@@ -883,17 +482,17 @@ Haley Daarstad
 <h2>Distance between each point and the line</h2>
 <p><span class="math inline">\(Y_i\)</span> = actual MPG for the <span class="yellow">Toyota Corolla</span></p>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-26-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-12-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="distance-between-each-point-and-the-line-1" class="slide level2">
 <h2>Distance between each point and the line</h2>
 <p><span class="math inline">\(\widehat{Y_i}\)</span> = our model’s <span class="red">predicted MPG</span> (<span class="math inline">\(\beta_0\)</span> + <span class="math inline">\(\beta_1 \times weight\)</span>) for the Corolla</p>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-27-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-13-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="distance-between-each-point-and-the-line-2" class="slide level2">
 <h2>Distance between each point and the line</h2>
 <p><span class="math inline">\(Y_i - \widehat{Y_i}\)</span> = the <span class="blue">distance</span> between the data point and the line</p>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-28-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-14-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="back-to-the-loss-function" class="slide level2">
 <h2>Back to the loss function</h2>
 <p><span class="math inline">\(Y_i - \widehat{Y_i}\)</span> is the distance between the point and the line</p>
@@ -955,17 +554,17 @@ Haley Daarstad
 <h2>Strawman comparison</h2>
 <p>Which line fits the data better? (Duh)</p>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-29-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-15-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="first-candidate-fit-the-line" class="slide level2">
 <h2>First candidate: fit the line</h2>
 <p>Rough guess: what is <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span> here?</p>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-30-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-16-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="first-candidate-the-residuals" class="slide level2">
 <h2>First candidate: the residuals</h2>
 <p>How far is each point from the line? This is <span class="math inline">\((Y_i - \widehat{Y_i})\)</span></p>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-31-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Also known as the <strong>residual</strong> <span class="math inline">\(\approx\)</span> how <em>wrong</em> the line is about each point</p>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-17-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Also known as the <strong>residual</strong> <span class="math inline">\(\approx\)</span> how <em>wrong</em> the line is about each point</p>
 </section>
 <section id="how-good-is-line-1" class="slide level2">
 <h2>How good is line 1?</h2>
@@ -1035,11 +634,11 @@ Haley Daarstad
 <h1>Second candidate: fit the line</h1>
 <p>Rough guess: what is <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span> here?</p>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-33-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-19-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="second-candidate-the-residuals" class="slide level2">
 <h2>Second candidate: the residuals</h2>
 
-<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-34-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-7_files/figure-revealjs/unnamed-chunk-20-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="how-good-is-line-2" class="slide level2">
 <h2>How good is line 2?</h2>
 <div class="cell" data-layout-align="center">
@@ -1056,37 +655,37 @@ Haley Daarstad
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Maserati Bora</td>
-<td style="text-align: right;">15.0</td>
-<td style="text-align: right;">18.21</td>
-<td style="text-align: right;">-5.09</td>
-<td style="text-align: right;">25.91</td>
+<td style="text-align: left;">Toyota Corona</td>
+<td style="text-align: right;">21.5</td>
+<td style="text-align: right;">24.11</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">1.99</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Hornet 4 Drive</td>
-<td style="text-align: right;">21.4</td>
-<td style="text-align: right;">20.10</td>
-<td style="text-align: right;">1.31</td>
-<td style="text-align: right;">1.72</td>
+<td style="text-align: left;">Cadillac Fleetwood</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">9.23</td>
+<td style="text-align: right;">-9.69</td>
+<td style="text-align: right;">93.90</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Lotus Europa</td>
-<td style="text-align: right;">30.4</td>
-<td style="text-align: right;">29.20</td>
-<td style="text-align: right;">10.31</td>
-<td style="text-align: right;">106.30</td>
+<td style="text-align: left;">Merc 450SLC</td>
+<td style="text-align: right;">15.2</td>
+<td style="text-align: right;">17.08</td>
+<td style="text-align: right;">-4.89</td>
+<td style="text-align: right;">23.91</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Merc 230</td>
-<td style="text-align: right;">22.8</td>
-<td style="text-align: right;">20.45</td>
-<td style="text-align: right;">2.71</td>
-<td style="text-align: right;">7.34</td>
+<td style="text-align: left;">Lincoln Continental</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">8.30</td>
+<td style="text-align: right;">-9.69</td>
+<td style="text-align: right;">93.90</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Pontiac Firebird</td>
+<td style="text-align: left;">Merc 280</td>
 <td style="text-align: right;">19.2</td>
-<td style="text-align: right;">16.74</td>
+<td style="text-align: right;">18.90</td>
 <td style="text-align: right;">-0.89</td>
 <td style="text-align: right;">0.79</td>
 </tr>
@@ -1128,7 +727,7 @@ Haley Daarstad
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-36-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<p><img data-src="lec-7_files/figure-revealjs/unnamed-chunk-22-1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
 </figure>
 </div>
 </div>

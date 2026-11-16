@@ -51,7 +51,7 @@ Here is the formula for interpreting regressions:
     -   The intercept is the average Y value for the baseline category.
 
 | Type | Approach | Interpretation |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Continuous | A one unit increase in X, SLOPE unit change in Y. | For every \_\_\_ (replace with unit value) increase in \_\_\_ (replace with X value) results in \_\_\_ (replace with estimate/slope) unit change in \_\_\_ (replace with Y, or outcome value) |
 | Categorical | The category is SLOPE units higher/lower than the intercept. | The \_\_\_ (replace with categorical value) is \_\_\_ (replace with estimate/slope) higher/lower than \_\_\_ (replace with baseline/intercept) |
 

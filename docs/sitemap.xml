@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://haleydaarstad.com/pol051-f26-section/weeks/week-7.html</loc>
-    <lastmod>2026-09-25T16:28:58.226Z</lastmod>
+    <lastmod>2026-11-16T19:55:06.354Z</lastmod>
   </url>
   <url>
     <loc>https://haleydaarstad.com/pol051-f26-section/weeks/week-5.html</loc>
@@ -25,108 +25,112 @@
     <lastmod>2026-09-25T16:44:55.776Z</lastmod>
   </url>
   <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/supplemental/data-wrangling.html</loc>
-    <lastmod>2026-08-26T15:39:22.689Z</lastmod>
+    <loc>https://haleydaarstad.com/pol051-f26-section/supplemental/models.html</loc>
+    <lastmod>2026-11-12T01:21:25.215Z</lastmod>
   </url>
   <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/supplemental/coming-soon-code.html</loc>
-    <lastmod>2026-09-25T16:51:34.739Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-8.html</loc>
-    <lastmod>2026-07-07T22:43:06.648Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-6.html</loc>
-    <lastmod>2026-11-06T16:09:11.897Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-4.html</loc>
-    <lastmod>2026-10-23T17:00:06.323Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-2.html</loc>
-    <lastmod>2026-10-08T18:22:20.200Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-14.html</loc>
-    <lastmod>2026-07-21T20:15:09.936Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-12.html</loc>
-    <lastmod>2026-07-15T19:53:30.471Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-10.html</loc>
-    <lastmod>2026-11-05T21:42:24.818Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/install/r.html</loc>
-    <lastmod>2026-09-25T18:28:14.345Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/install/juanr.html</loc>
-    <lastmod>2026-09-25T18:28:14.344Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/index.html</loc>
-    <lastmod>2026-11-06T16:11:08.508Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/course-overview.html</loc>
-    <lastmod>2026-09-25T18:28:14.342Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/course-faq.html</loc>
-    <lastmod>2026-09-25T19:51:00.208Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/course-syllabus.html</loc>
-    <lastmod>2026-10-08T01:08:08.260Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/install/data.html</loc>
-    <lastmod>2026-09-25T18:28:14.346Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/install/posit-cloud.html</loc>
-    <lastmod>2026-09-25T18:28:14.346Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-1.html</loc>
-    <lastmod>2026-10-21T21:55:40.852Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-11.html</loc>
-    <lastmod>2026-07-14T20:03:35.877Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-13.html</loc>
-    <lastmod>2026-10-21T21:55:39.623Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-15.html</loc>
-    <lastmod>2026-07-23T15:53:49.472Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-3.html</loc>
-    <lastmod>2026-10-16T18:55:19.276Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-5.html</loc>
-    <lastmod>2026-10-30T18:02:28.869Z</lastmod>
-  </url>
-  <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-7.html</loc>
-    <lastmod>2026-07-08T17:26:25.610Z</lastmod>
+    <loc>https://haleydaarstad.com/pol051-f26-section/supplemental/data-vis.html</loc>
+    <lastmod>2026-08-26T15:57:31.490Z</lastmod>
   </url>
   <url>
     <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-9.html</loc>
     <lastmod>2026-07-08T19:55:43.217Z</lastmod>
   </url>
   <url>
-    <loc>https://haleydaarstad.com/pol051-f26-section/supplemental/data-vis.html</loc>
-    <lastmod>2026-08-26T15:57:31.490Z</lastmod>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-7.html</loc>
+    <lastmod>2026-11-12T02:16:33.794Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-5.html</loc>
+    <lastmod>2026-10-30T18:02:28.869Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-3.html</loc>
+    <lastmod>2026-10-16T18:55:19.276Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-15.html</loc>
+    <lastmod>2026-07-23T15:53:49.472Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-13.html</loc>
+    <lastmod>2026-10-21T21:55:39.623Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-11.html</loc>
+    <lastmod>2026-07-14T20:03:35.877Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-1.html</loc>
+    <lastmod>2026-10-21T21:55:40.852Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/install/posit-cloud.html</loc>
+    <lastmod>2026-09-25T18:28:14.346Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/install/data.html</loc>
+    <lastmod>2026-09-25T18:28:14.346Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/course-syllabus.html</loc>
+    <lastmod>2026-11-16T19:55:16.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/course-faq.html</loc>
+    <lastmod>2026-09-25T19:51:00.208Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/course-overview.html</loc>
+    <lastmod>2026-09-25T18:28:14.342Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/index.html</loc>
+    <lastmod>2026-11-16T19:51:34.792Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/install/juanr.html</loc>
+    <lastmod>2026-09-25T18:28:14.344Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/install/r.html</loc>
+    <lastmod>2026-09-25T18:28:14.345Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-10.html</loc>
+    <lastmod>2026-11-05T21:42:24.818Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-12.html</loc>
+    <lastmod>2026-07-15T19:53:30.471Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-14.html</loc>
+    <lastmod>2026-07-21T20:15:09.936Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-2.html</loc>
+    <lastmod>2026-10-08T18:22:20.200Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-4.html</loc>
+    <lastmod>2026-10-23T17:00:06.323Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-6.html</loc>
+    <lastmod>2026-11-06T18:00:27.045Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/slides/lec-8.html</loc>
+    <lastmod>2026-07-07T22:43:06.648Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/supplemental/coming-soon-code.html</loc>
+    <lastmod>2026-09-25T16:51:34.739Z</lastmod>
+  </url>
+  <url>
+    <loc>https://haleydaarstad.com/pol051-f26-section/supplemental/data-wrangling.html</loc>
+    <lastmod>2026-08-26T15:39:22.689Z</lastmod>
   </url>
   <url>
     <loc>https://haleydaarstad.com/pol051-f26-section/supplemental/r-basics.html</loc>
