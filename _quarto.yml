@@ -6,10 +6,7 @@ project:
     - "!files/**"
 
   resources:
-    - data/
     - files/
-    - labs/
-    - ae/files/
 
 website:
   page-navigation: true
