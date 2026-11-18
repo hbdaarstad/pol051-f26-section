@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.6.42">
 
   <meta name="author" content="Haley Daarstad">
-  <meta name="dcterms.date" content="2026-11-16">
+  <meta name="dcterms.date" content="2026-11-18">
   <title>POL 051 A04, A05, &amp; A06 - Fall 2026 – Modeling II</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -214,9 +214,8 @@ Haley Daarstad
     </div>
 </div>
 
-  <p class="date">November 16, 2026</p>
+  <p class="date">November 18, 2026</p>
 </section>
-<section>
 <section id="plan-for-today" class="title-slide slide level1 center" data-background-color="#dc354a">
 <h1>Plan for today</h1>
 <p>OLS in R</p>
@@ -227,28 +226,7 @@ Haley Daarstad
 <p>Modeling with categorical variables</p>
 </div>
 </section>
-<section id="uses-of-models" class="slide level2">
-<h2>Uses of models</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p>What we want out of our model:</p>
-<ul>
-<li class="fragment"><p>Does TV news make people more energized to vote? Or does it turn them off from politics?</p></li>
-<li class="fragment"><p><strong>How much</strong> does an additional hour of TV increase (or decrease) the likelihood that someone votes?</p></li>
-<li class="fragment"><p><strong>What level</strong> of Y (voter turnout) should we expect for a given level of X (exposure to the news)?</p></li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/big-picture.jpeg" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-</section></section>
+
 <section>
 <section id="ols-in-r" class="title-slide slide level1 center" data-background-color="#dc354a">
 <h1>OLS in R</h1>
@@ -277,18 +255,46 @@ Haley Daarstad
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Valiant</td>
-<td style="text-align: right; background-color: yellow !important;">18.1</td>
+<td style="text-align: left;">Mazda RX4</td>
+<td style="text-align: right; background-color: yellow !important;">21.0</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">225.0</td>
-<td style="text-align: right;">105</td>
-<td style="text-align: right;">2.8</td>
-<td style="text-align: right; background-color: yellow !important;">3.5</td>
-<td style="text-align: right;">20.2</td>
+<td style="text-align: right;">160.0</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right; background-color: yellow !important;">2.6</td>
+<td style="text-align: right;">16.5</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mazda RX4 Wag</td>
+<td style="text-align: right; background-color: yellow !important;">21.0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">160.0</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right; background-color: yellow !important;">2.9</td>
+<td style="text-align: right;">17.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hornet Sportabout</td>
+<td style="text-align: right; background-color: yellow !important;">18.7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">360.0</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right; background-color: yellow !important;">3.4</td>
+<td style="text-align: right;">17.0</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Hornet 4 Drive</td>
@@ -305,18 +311,18 @@ Haley Daarstad
 <td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Datsun 710</td>
-<td style="text-align: right; background-color: yellow !important;">22.8</td>
+<td style="text-align: left;">Merc 240D</td>
+<td style="text-align: right; background-color: yellow !important;">24.4</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">108.0</td>
-<td style="text-align: right;">93</td>
-<td style="text-align: right;">3.9</td>
-<td style="text-align: right; background-color: yellow !important;">2.3</td>
-<td style="text-align: right;">18.6</td>
+<td style="text-align: right;">146.7</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right; background-color: yellow !important;">3.2</td>
+<td style="text-align: right;">20.0</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Duster 360</td>
@@ -333,46 +339,18 @@ Haley Daarstad
 <td style="text-align: right;">4</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Mazda RX4</td>
-<td style="text-align: right; background-color: yellow !important;">21.0</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">160.0</td>
-<td style="text-align: right;">110</td>
+<td style="text-align: left;">Datsun 710</td>
+<td style="text-align: right; background-color: yellow !important;">22.8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">108.0</td>
+<td style="text-align: right;">93</td>
 <td style="text-align: right;">3.9</td>
-<td style="text-align: right; background-color: yellow !important;">2.6</td>
-<td style="text-align: right;">16.5</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right; background-color: yellow !important;">2.3</td>
+<td style="text-align: right;">18.6</td>
+<td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Merc 240D</td>
-<td style="text-align: right; background-color: yellow !important;">24.4</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">146.7</td>
-<td style="text-align: right;">62</td>
-<td style="text-align: right;">3.7</td>
-<td style="text-align: right; background-color: yellow !important;">3.2</td>
-<td style="text-align: right;">20.0</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Hornet Sportabout</td>
-<td style="text-align: right; background-color: yellow !important;">18.7</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">360.0</td>
-<td style="text-align: right;">175</td>
-<td style="text-align: right;">3.1</td>
-<td style="text-align: right; background-color: yellow !important;">3.4</td>
-<td style="text-align: right;">17.0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
@@ -390,7 +368,7 @@ Haley Daarstad
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="lec-8_files/figure-revealjs/unnamed-chunk-3-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
+<p><img data-src="lec-8_files/figure-revealjs/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
 </figure>
 </div>
 </div>
@@ -505,7 +483,7 @@ Haley Daarstad
 <p>The model: <span class="math inline">\(mpg = 37.29 + -5.3 \times weight\)</span></p>
 <p>How do we interpret the slope on <em>weight</em>?</p>
 
-<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"></section>
+<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-7-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"></section>
 <section id="interpretation-continuous-variables" class="slide level2">
 <h2>Interpretation: continuous variables</h2>
 <div class="columns">
@@ -601,7 +579,7 @@ Y = 6
 <h2>Spot the intercept</h2>
 <p><span class="math inline">\(mpg = 37.29 + -5.3 \times weight\)</span></p>
 
-<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-11-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"><p>We can confirm we’re not crazy if we zoom out; the line crosses y-axis at 37.2</p>
+<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"><p>We can confirm we’re not crazy if we zoom out; the line crosses y-axis at 37.2</p>
 </section>
 <section id="nonsense-intercepts" class="slide level2">
 <h2>Nonsense intercepts</h2>
@@ -622,187 +600,9 @@ Y = 6
 <p>the intercept will rarely be useful on its own; But we <strong>need</strong> it to make predictions</p>
 </div>
 </section>
-<section id="another-example-gapminder" class="slide level2">
-<h2>Another example: gapminder</h2>
-<p>What’s the relationship between <strong>GDP per capita</strong> and <strong>life expectancy</strong>?</p>
-
-<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-12-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
-<section id="another-example-gapminder-1" class="slide level2">
-<h2>Another example: gapminder</h2>
-<p>What’s the relationship between <strong>GDP per capita</strong> and <strong>life expectancy</strong>?</p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top" data-quarto-postprocess="true">
-<thead>
-<tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">country</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">continent</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">year</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">lifeExp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pop</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">gdpPercap</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Rwanda</td>
-<td style="text-align: left;">Africa</td>
-<td style="text-align: right;">1957</td>
-<td style="text-align: right; background-color: yellow !important;">42</td>
-<td style="text-align: right;">2822082</td>
-<td style="text-align: right; background-color: yellow !important;">540</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Chile</td>
-<td style="text-align: left;">Americas</td>
-<td style="text-align: right;">1962</td>
-<td style="text-align: right; background-color: yellow !important;">58</td>
-<td style="text-align: right;">7961258</td>
-<td style="text-align: right; background-color: yellow !important;">4519</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Comoros</td>
-<td style="text-align: left;">Africa</td>
-<td style="text-align: right;">1997</td>
-<td style="text-align: right; background-color: yellow !important;">61</td>
-<td style="text-align: right;">527982</td>
-<td style="text-align: right; background-color: yellow !important;">1174</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Italy</td>
-<td style="text-align: left;">Europe</td>
-<td style="text-align: right;">1957</td>
-<td style="text-align: right; background-color: yellow !important;">68</td>
-<td style="text-align: right;">49182000</td>
-<td style="text-align: right; background-color: yellow !important;">6249</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Senegal</td>
-<td style="text-align: left;">Africa</td>
-<td style="text-align: right;">1992</td>
-<td style="text-align: right; background-color: yellow !important;">58</td>
-<td style="text-align: right;">8307920</td>
-<td style="text-align: right; background-color: yellow !important;">1368</td>
-</tr>
-</tbody>
-</table>
-
-
-</div>
-</div>
-<p><br></p>
-<p>Notice the <strong>units</strong>: life expectancy in years, GDP in dollars per capita</p>
-</section>
-<section id="the-model" class="slide level2">
-<h2>The model</h2>
-<p>We fit the model using <code>lm()</code></p>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>wealth_mod <span class="ot">=</span> <span class="fu">lm</span>(lifeExp <span class="sc">~</span> gdpPercap, <span class="at">data =</span> gapminder)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="fragment">
-<p>We extract the coefficient estimates using <code>tidy()</code></p>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="fu">tidy</span>(wealth_mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 5
-  term         estimate std.error statistic   p.value
-  &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept) 54.0      0.315         171.  0        
-2 gdpPercap    0.000765 0.0000258      29.7 3.57e-156</code></pre>
-</div>
-</div>
-</div>
-</section>
-<section id="interpreting-the-estimates" class="slide level2">
-<h2>Interpreting the estimates</h2>
-<p><span class="math inline">\(LifeExp = \beta_0 + \beta_1 \times gdpPercap\)</span></p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 5
-  term         estimate std.error statistic   p.value
-  &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept) 54.0      0.315         171.  0        
-2 gdpPercap    0.000765 0.0000258      29.7 3.57e-156</code></pre>
-</div>
-</div>
-<div class="fragment">
-<p><span class="math inline">\(\beta_1\)</span>, the slope = for every additional dollar of GDP, a country’s life expectancy rises by .0007 years</p>
-</div>
-<div class="fragment">
-<p><span class="math inline">\(\beta_0\)</span>, the intercept = the average life expectancy for a country with no economic activity (GDP = 0) is 54 years</p>
-</div>
-</section>
-<section id="the-scale-of-the-coefficients" class="slide level2">
-<h2>The scale of the coefficients</h2>
-<p><span class="math inline">\(LifeExp = 54 + .0007 \times gdpPercap\)</span></p>
-<p>Slope: for every <strong>dollar</strong> increase in GDP, life expectancy increases by 0.0007 years</p>
-<div class="fragment">
-<p>Tiny! Does this mean a country’s wealth has little to do with their health?</p>
-</div>
-<div class="fragment">
-<p>No! It is a problem with the <strong>scale</strong> that GDP is in</p>
-</div>
-<div class="fragment">
-<p>one dollar differences in GDP are tiny, meaningless</p>
-</div>
-<div class="fragment">
-<p>GDP changes by much more from year to year</p>
-</div>
-</section>
-<section id="variable-scales" class="slide level2">
-<h2>Variable scales</h2>
-<p>We can rescale GDP so that it’s in 10s of thousands of dollars:</p>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a>gapminder <span class="ot">=</span> gapminder <span class="sc">%&gt;%</span></span>
-<span id="cb10-2"><a></a>  <span class="fu">mutate</span>(<span class="at">gdp_10k =</span> gdpPercap<span class="sc">/</span><span class="dv">10000</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1,704 × 7
-   country     continent  year lifeExp      pop gdpPercap gdp_10k
-   &lt;fct&gt;       &lt;fct&gt;     &lt;int&gt;   &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;   &lt;dbl&gt;
- 1 Afghanistan Asia       1952    28.8  8425333      779.  0.0779
- 2 Afghanistan Asia       1957    30.3  9240934      821.  0.0821
- 3 Afghanistan Asia       1962    32.0 10267083      853.  0.0853
- 4 Afghanistan Asia       1967    34.0 11537966      836.  0.0836
- 5 Afghanistan Asia       1972    36.1 13079460      740.  0.0740
- 6 Afghanistan Asia       1977    38.4 14880372      786.  0.0786
- 7 Afghanistan Asia       1982    39.9 12881816      978.  0.0978
- 8 Afghanistan Asia       1987    40.8 13867957      852.  0.0852
- 9 Afghanistan Asia       1992    41.7 16317921      649.  0.0649
-10 Afghanistan Asia       1997    41.8 22227415      635.  0.0635
-# ℹ 1,694 more rows</code></pre>
-</div>
-</div>
-</section>
-<section id="variable-scales-1" class="slide level2">
-<h2>Variable scales</h2>
-<p>Note the variable is the same; only thing that has changed is the scale!</p>
-
-<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-19-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
-<section id="re-fit-the-model" class="slide level2">
-<h2>Re-fit the model</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>wealth_mod_10k <span class="ot">=</span> <span class="fu">lm</span>(lifeExp <span class="sc">~</span> gdp_10k, <span class="at">data =</span> gapminder)</span>
-<span id="cb12-2"><a></a><span class="fu">tidy</span>(wealth_mod_10k)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 5
-  term        estimate std.error statistic   p.value
-  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)    54.0      0.315     171.  0        
-2 gdp_10k         7.65     0.258      29.7 3.57e-156</code></pre>
-</div>
-</div>
-<div class="fragment">
-<p>Slope (<span class="math inline">\(\beta_1\)</span>): for every additional $10,000 of GDP, a country gains about 7.65 years</p>
-</div>
-<div class="fragment">
-<p>Mind your <em>scales</em>: if a coefficient is tiny, ask yourself if the scale makes sense</p>
-</div>
-</section>
-<section id="who-trades" class="slide level2">
-<h2>🚨 🚢 Who trades? 🚢 🚨</h2>
-<p>Fit a model that estimates how much a country exports, using a treatment variable of your choosing. Interpret the model output.</p>
+<section id="what-about-diamonds" class="slide level2">
+<h2>🚨 💎 What about Diamonds? 💎 🚨</h2>
+<p>Fit a model that estimates how much does the price (<code>price</code>) of a diamond change depending on the carat (<code>carat</code>).</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -813,7 +613,7 @@ Y = 6
 </div>
 <div class="callout-content">
 <ol type="1">
-<li class="fragment">Use the dataset <code>trade</code> in the package <code>juanr</code></li>
+<li class="fragment">Use the data set <code>diamonds</code> in the package <code>ggplot2</code> in <code>tidyverse</code></li>
 <li class="fragment">Identify your y (outcome) and x (explanatory) variables</li>
 <li class="fragment">Use the <code>lm()</code> function to fit a model</li>
 <li class="fragment">Use <code>tidy()</code> to show the outcomes of the model</li>
@@ -823,27 +623,26 @@ Y = 6
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_ccc5c03b" minutes="5" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_7cd6ee92" minutes="5" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
 </div>
 </div>
 </section>
-<section id="who-trades-1" class="slide level2">
-<h2>🚨 🚢 Who trades? 🚢 🚨</h2>
+<section id="what-about-diamonds-answer" class="slide level2">
+<h2>🚨 💎 What about Diamonds? Answer 💎 🚨</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">library</span>(juanr)</span>
-<span id="cb14-2"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb14-3"><a></a></span>
-<span id="cb14-4"><a></a>?trade</span>
-<span id="cb14-5"><a></a></span>
-<span id="cb14-6"><a></a>trade_ols <span class="ot">&lt;-</span> <span class="fu">lm</span>(exports <span class="sc">~</span> sum_igos, <span class="at">data =</span> trade)</span>
-<span id="cb14-7"><a></a></span>
-<span id="cb14-8"><a></a><span class="fu">tidy</span>(trade_ols)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb6-2"><a></a></span>
+<span id="cb6-3"><a></a>?diamonds</span>
+<span id="cb6-4"><a></a></span>
+<span id="cb6-5"><a></a>ols_diamond <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> carat, <span class="at">data =</span> diamonds)</span>
+<span id="cb6-6"><a></a></span>
+<span id="cb6-7"><a></a><span class="fu">tidy</span>(ols_diamond)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
-  term        estimate std.error statistic   p.value
-  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)  -64655.    2580.      -25.1 2.55e-134
-2 sum_igos       1868.      47.7      39.1 6.75e-311</code></pre>
+  term        estimate std.error statistic p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+1 (Intercept)   -2256.      13.1     -173.       0
+2 carat          7756.      14.1      551.       0</code></pre>
 </div>
 </div>
 </section></section>
@@ -884,33 +683,33 @@ Y = 6
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: left;">Australia</td>
+<td style="text-align: left;">1996-01-01</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: left;">In</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Sweden</td>
-<td style="text-align: left;">2002-01-01</td>
-<td style="text-align: right;">11.0</td>
+<td style="text-align: left;">1998-01-01</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: left;">Out</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Austria</td>
+<td style="text-align: left;">1993-01-01</td>
+<td style="text-align: right;">26.2</td>
 <td style="text-align: left;">Out</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Italy</td>
-<td style="text-align: left;">1993-01-01</td>
-<td style="text-align: right;">6.2</td>
-<td style="text-align: left;">In</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Germany</td>
-<td style="text-align: left;">1997-01-01</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">2000-01-01</td>
 <td style="text-align: right;">13.2</td>
 <td style="text-align: left;">In</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Italy</td>
-<td style="text-align: left;">2000-01-01</td>
-<td style="text-align: right;">14.2</td>
-<td style="text-align: left;">In</td>
-</tr>
 <tr class="odd">
-<td style="text-align: left;">Canada</td>
-<td style="text-align: left;">2002-01-01</td>
-<td style="text-align: right;">13.0</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">1998-01-01</td>
+<td style="text-align: right;">12.3</td>
 <td style="text-align: left;">In</td>
 </tr>
 </tbody>
@@ -924,7 +723,7 @@ Y = 6
 <h2>Binary variables in models</h2>
 <p>I can include the binary variable in a regression model:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>donor_mod <span class="ot">=</span> <span class="fu">lm</span>(donors <span class="sc">~</span> opt, <span class="at">data =</span> organdata)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>donor_mod <span class="ot">=</span> <span class="fu">lm</span>(donors <span class="sc">~</span> opt, <span class="at">data =</span> organdata)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="fragment">
 <p>And look at the output:</p>
@@ -946,17 +745,17 @@ Y = 6
 <h2>Binary variables</h2>
 <p>Remember, with categorical variables we are <strong>comparing groups</strong></p>
 
-<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-26-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-16-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="binary-variables-fitting-the-model" class="slide level2">
 <h2>Binary variables: fitting the model</h2>
 <p>We can think about a line running “across” the groups, with each endpoint being optimally located to minimize the squared distances <strong>within</strong> each group</p>
 
-<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-27-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-17-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="binary-variables-the-slope" class="slide level2">
 <h2>Binary variables: the slope</h2>
 <p>The height of one endpoint relative to the other, or the <strong>slope</strong> of the line, tells us how much higher or lower one group is, on average, than the other</p>
 
-<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-28-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"><div class="fragment">
+<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-18-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"><div class="fragment">
 <p>In this case it is 5.5 <span class="math inline">\(\rightarrow\)</span> how many more organ donors countries with an “opt out” policy have, on average, than countries with an “opt in” policy</p>
 </div>
 </section>
@@ -1036,12 +835,12 @@ Y = 6
 <p>Say we wanted to look at how being in a particular continent shapes a country’s life expectancy</p>
 </div>
 </section>
-<section id="the-model-1" class="slide level2">
+<section id="the-model" class="slide level2">
 <h2>The model</h2>
 <p>We can estimate the model, same as before:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>continent_mod <span class="ot">=</span> <span class="fu">lm</span>(lifeExp <span class="sc">~</span> continent, <span class="at">data =</span> gapminder)</span>
-<span id="cb20-2"><a></a><span class="fu">tidy</span>(continent_mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>continent_mod <span class="ot">=</span> <span class="fu">lm</span>(lifeExp <span class="sc">~</span> continent, <span class="at">data =</span> gapminder)</span>
+<span id="cb12-2"><a></a><span class="fu">tidy</span>(continent_mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 5
   term              estimate std.error statistic   p.value
@@ -1061,7 +860,7 @@ Y = 6
 <h2>Look at the data</h2>
 <p>With complex categorical variables, we are also comparing across groups</p>
 
-<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-33-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"><p>We can also identify the value within each group that minimizes <span class="math inline">\((Y_i - \hat{Y_i})^2\)</span></p>
+<img data-src="lec-8_files/figure-revealjs/unnamed-chunk-23-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"><p>We can also identify the value within each group that minimizes <span class="math inline">\((Y_i - \hat{Y_i})^2\)</span></p>
 <div class="fragment">
 <p>But how to draw a “line” across all these groups?</p>
 </div>
@@ -1142,27 +941,12 @@ Y = 6
 </div>
 <p>Interpreting coefficients is pretty confusing; it just requires practice</p>
 </section>
-<section id="were-on-our-way" class="slide level2">
-<h2>We’re on our way</h2>
-<p>We now know (sort of) how to interpret the coefficients on those big tables:</p>
-<div class="fragment">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/scores-table.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="your-turn-kids" class="slide level2">
-<h2>🚨 Your turn: 👨‍👧‍👦 Kids 👨‍👧‍👦 🚨</h2>
-<p>Using the <code>gss_sm</code> dataset:</p>
+<section id="what-about-diamonds-part-2" class="slide level2">
+<h2>🚨 💎 What about Diamonds PART 2? 💎 🚨</h2>
+<p>Using the <code>diamonds</code> dataset:</p>
 <ol type="1">
-<li class="fragment"><p>Do happier people tend to have more or fewer kids than less happy people? Regress <code>childs</code> (outcome) against <code>happy</code> (treatment). Interpret the output.</p></li>
-<li class="fragment"><p>How does religion affect family size? Regress the number of siblings <code>sibs</code> (outcome) against respondent religion <code>relig</code>. Based on the output: which religion has the largest families, on average?</p></li>
+<li class="fragment"><p>Dos the cut change the price of the diamond? Regress <code>price</code> (outcome) against <code>cut</code> (treatment). Interpret the output.</p></li>
+<li class="fragment"><p>How does clarity AND cut affect the price of diamond? Regress the <code>price</code> (outcome) against <code>cut</code> and <code>clairty</code>. Based on the output: which type of diamond has the highest price, on average?</p></li>
 </ol>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -1174,72 +958,95 @@ Y = 6
 </div>
 <div class="callout-content">
 <ol type="1">
-<li class="fragment">The dataset <code>gss_sm</code> is found in the package <code>socviz</code></li>
-<li class="fragment"><code>summary()</code> or <code>tidy()</code> for table</li>
+<li class="fragment"><p>The data set <code>diamonds</code> is found in the package <code>ggplot2</code> in <code>tidyverse</code></p></li>
+<li class="fragment"><p><code>summary()</code> or <code>tidy()</code> for table</p></li>
+<li class="fragment"><p>RUN THE FOLLOWING TO REMOVE THE FACTOR ISSUE:</p>
+<p>diamonds &lt;- diamonds |&gt;</p>
+<p>mutate(cut = as.character(cut),</p>
+<p>clarity = as.character(clarity))</p></li>
 </ol>
-<p>Remember: to rearrange a table or outcome, you can use the <code>data |&gt; arrange(desc(variable_name))</code> to show the highest to lowest.</p>
 </div>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_bee5bab5" minutes="10" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_38735379" minutes="10" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
 </div>
 </div>
 </section>
-<section id="kids-q1" class="slide level2">
-<h2>🚨 👨‍👧‍👦 Kids Q1 👨‍👧‍👦 🚨</h2>
+<section id="diamonds-part-2-q1" class="slide level2">
+<h2>🚨 💎 Diamonds PART 2 Q1 💎 🚨</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a><span class="fu">library</span>(socviz)</span>
-<span id="cb24-2"><a></a></span>
-<span id="cb24-3"><a></a>?gss_sm</span>
-<span id="cb24-4"><a></a></span>
-<span id="cb24-5"><a></a>gss_sm <span class="sc">|&gt;</span></span>
-<span id="cb24-6"><a></a>  <span class="fu">distinct</span>(happy)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb16-2"><a></a></span>
+<span id="cb16-3"><a></a>?diamonds</span>
+<span id="cb16-4"><a></a></span>
+<span id="cb16-5"><a></a>diamonds <span class="ot">&lt;-</span> diamonds <span class="sc">|&gt;</span></span>
+<span id="cb16-6"><a></a><span class="fu">mutate</span>(<span class="at">cut =</span> <span class="fu">as.character</span>(cut),</span>
+<span id="cb16-7"><a></a>       <span class="at">clarity =</span> <span class="fu">as.character</span>(clarity))</span>
+<span id="cb16-8"><a></a></span>
+<span id="cb16-9"><a></a>ols_diamond_2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> cut, <span class="at">data =</span> diamonds)</span>
+<span id="cb16-10"><a></a></span>
+<span id="cb16-11"><a></a><span class="fu">summary</span>(ols_diamond_2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 1
-  happy        
-  &lt;fct&gt;        
-1 Pretty Happy 
-2 Very Happy   
-3 &lt;NA&gt;         
-4 Not Too Happy</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a><span class="fu">lm</span>(childs <span class="sc">~</span> happy, <span class="at">data =</span> gss_sm) <span class="sc">|&gt;</span></span>
-<span id="cb26-2"><a></a>  <span class="fu">tidy</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 5
-  term               estimate std.error statistic   p.value
-  &lt;chr&gt;                 &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)           1.91     0.0586     32.6  1.13e-198
-2 happyPretty Happy    -0.145    0.0719     -2.02 4.32e-  2
-3 happyNot Too Happy    0.105    0.0980      1.07 2.86e-  1</code></pre>
+<pre><code>
+Call:
+lm(formula = price ~ cut, data = diamonds)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+ -4258  -2741  -1494   1360  15348 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)   4358.76      98.79  44.122  &lt; 2e-16 ***
+cutGood       -429.89     113.85  -3.776 0.000160 ***
+cutIdeal      -901.22     102.41  -8.800  &lt; 2e-16 ***
+cutPremium     225.50     104.40   2.160 0.030772 *  
+cutVery Good  -377.00     105.16  -3.585 0.000338 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3964 on 53935 degrees of freedom
+Multiple R-squared:  0.01286,   Adjusted R-squared:  0.01279 
+F-statistic: 175.7 on 4 and 53935 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </section>
-<section id="kids-q2" class="slide level2">
-<h2>🚨 👨‍👧‍👦 Kids Q2 👨‍👧‍👦 🚨</h2>
+<section id="diamonds-part-2-q2" class="slide level2">
+<h2>🚨 💎 Diamonds PART 2 Q2 💎🚨</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a><span class="fu">lm</span>(sibs <span class="sc">~</span> relig, <span class="at">data =</span> gss_sm) <span class="sc">|&gt;</span></span>
-<span id="cb28-2"><a></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
-<span id="cb28-3"><a></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(estimate))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a><span class="fu">lm</span>(price <span class="sc">~</span> cut <span class="sc">+</span> clarity, <span class="at">data =</span> diamonds)<span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a></a>  <span class="fu">summary</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 13 × 5
-   term                          estimate std.error statistic   p.value
-   &lt;chr&gt;                            &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
- 1 (Intercept)                   3.77        0.0861  43.8     8.48e-321
- 2 religMoslem/Islam             1.86        0.736    2.53    1.15e-  2
- 3 religNative American          0.478       1.59     0.300   7.64e-  1
- 4 religCatholic                 0.452       0.152    2.97    2.96e-  3
- 5 religOther                    0.000631    0.488    0.00129 9.99e-  1
- 6 religOther Eastern           -0.0221      1.59    -0.0139  9.89e-  1
- 7 religChristian               -0.347       0.511   -0.680   4.97e-  1
- 8 religNone                    -0.484       0.154   -3.14    1.72e-  3
- 9 religOrthodox-Christian      -0.486       1.21    -0.403   6.87e-  1
-10 religInter-Nondenominational -0.915       1.21    -0.758   4.48e-  1
-11 religBuddhism                -0.963       0.700   -1.37    1.69e-  1
-12 religJewish                  -1.93        0.454   -4.25    2.23e-  5
-13 religHinduism                -2.00        0.887   -2.26    2.41e-  2</code></pre>
+<pre><code>
+Call:
+lm(formula = price ~ cut + clarity, data = diamonds)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+ -5184  -2683  -1410   1233  16406 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)   3987.36     161.24  24.730  &lt; 2e-16 ***
+cutGood       -318.41     113.84  -2.797  0.00516 ** 
+cutIdeal      -531.87     103.60  -5.134 2.85e-07 ***
+cutPremium     360.02     104.76   3.437  0.00059 ***
+cutVery Good  -147.68     105.85  -1.395  0.16294    
+clarityIF     -773.91     174.15  -4.444 8.85e-06 ***
+claritySI1     159.09     150.26   1.059  0.28972    
+claritySI2    1181.66     151.55   7.797 6.45e-15 ***
+clarityVS1      55.41     152.88   0.362  0.71701    
+clarityVS2     115.69     150.76   0.767  0.44288    
+clarityVVS1  -1178.96     160.83  -7.331 2.32e-13 ***
+clarityVVS2   -437.87     156.93  -2.790  0.00527 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3920 on 53928 degrees of freedom
+Multiple R-squared:  0.03489,   Adjusted R-squared:  0.03469 
+F-statistic: 177.2 on 11 and 53928 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 

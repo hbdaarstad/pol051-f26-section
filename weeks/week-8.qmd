@@ -4,31 +4,15 @@ subtitle: "Final Presentations"
 editor: visual
 ---
 
-::: callout-important
-PRESENTATION - Mon, July 27
-
-PROJECT DUE - Wed, July 29
-:::
-
 ## Prepare
 
-Prepare for your presentation Monday and your project due Wednesday.
+Linear Regression in R: <https://www.modernstatisticswithr.com/regression.html>
 
-## Participate
+More on Linear Regression: <https://bookdown.org/jgscott/DSGI/regression.html>
 
-No lectures
+## Lectures
 
-## Practice
-
-No application exercises
-
-## Perform
-
-No lab
-
-# We made it!!
-
-![](/weeks/images/pwhl-montreal-maureen-murphy.gif)
+🖥️ [Lecture 8 : Modeling II](/slides/lec-8.html)
 
 <br><br>
 
