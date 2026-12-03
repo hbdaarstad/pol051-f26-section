@@ -23,4 +23,4 @@ This page contains an outline of the topics and materials for the Fall 2026 disc
 | [7](/weeks/week-7.html) | Fri, Nov 13 | **NO IN-PERSON SECTION!** Modeling I | [📖](/weeks/week-7.html#prepare) | [🖥️](slides/lec-7.html) |
 | [8](/weeks/week-8.html)  | Fri, Nov 20 | Modeling II | [📖](/weeks/week-8.html#prepare)  | [🖥️](slides/lec-8.html) |
 | [9](/weeks/week-9.html)  | Fri, Nov 27 | *No section - Thanksgiving holiday* |  |  |
-| 10 | Fri, Dec 4 | Modeling III & Wrap-up |  |  |
+| [10](/weeks/week-10.html) | Fri, Dec 4 | Modeling III & Wrap-up | [📖](/weeks/week-10.html#prepare) | [🖥️](slides/lec-10.html) |
