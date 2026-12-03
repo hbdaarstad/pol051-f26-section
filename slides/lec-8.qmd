@@ -287,14 +287,14 @@ Fit a model that estimates how much does the price (`price`) of a diamond change
 1.  Use the data set `diamonds` in the package `ggplot2` in `tidyverse`
 2.  Identify your y (outcome) and x (explanatory) variables
 3.  Use the `lm()` function to fit a model
-4.  Use `tidy()` to show the outcomes of the model
+4.  Use `summary()` to show the outcomes of the model
 :::
 
 ```{r}
 countdown::countdown(minutes = 5L)
 ```
 
-## 🚨  💎 What about Diamonds? Answer 💎 🚨
+## 🚨 💎 What about Diamonds? Answer 💎 🚨
 
 ```{r}
 #| echo: true
@@ -305,7 +305,7 @@ library(tidyverse)
 
 ols_diamond <- lm(price ~ carat, data = diamonds)
 
-tidy(ols_diamond)
+summary(ols_diamond)
 
 ```
 
@@ -563,14 +563,14 @@ Interpreting coefficients is pretty confusing; it just requires practice
 
 Using the `diamonds` dataset:
 
-1.  Dos the cut change the price of the diamond? Regress `price` (outcome) against `cut` (treatment). Interpret the output.
+1.  Does the cut change the price of the diamond? Regress `price` (outcome) against `cut` (treatment). Interpret the output.
 
 2.  How does clarity AND cut affect the price of diamond? Regress the `price` (outcome) against `cut` and `clairty`. Based on the output: which type of diamond has the highest price, on average?
 
 ::: callout-note
 1.  The data set `diamonds` is found in the package `ggplot2` in `tidyverse`
 
-2.  `summary()` or `tidy()` for table
+2.  `summary()` for the output table
 
 3.  RUN THE FOLLOWING TO REMOVE THE FACTOR ISSUE:
 
@@ -585,7 +585,7 @@ Using the `diamonds` dataset:
 countdown::countdown(minutes = 10L)
 ```
 
-## 🚨  💎 Diamonds PART 2 Q1 💎 🚨
+## 🚨 💎 Diamonds PART 2 Q1 💎 🚨
 
 ```{r}
 #| echo: true

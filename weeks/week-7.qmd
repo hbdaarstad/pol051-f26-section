@@ -1,6 +1,6 @@
 ---
-title: "Week 6"
-subtitle: "Final Presentations"
+title: "Week 7"
+subtitle: "Modeling I"
 editor: visual
 ---
 

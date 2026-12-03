@@ -1,0 +1,142 @@
+---
+title: "Project Part 2 Practice"
+author: "Haley Daarstad"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+```{r}
+#| label = "setup",
+#| include = FALSE
+knitr::opts_chunk$set(echo = FALSE)
+
+
+options(scipen = 999)  # turns off scientific notations like 1e+40
+
+rm(list=ls(all=TRUE))
+
+library(tidyverse)
+library(emmeans)
+library(sjPlot)
+library(zoo)
+library(patchwork)
+library(scales)
+library(plotly)
+library(psych)
+library(forcats)
+
+
+def.chunk.hook  <- knitr::knit_hooks$get("chunk")
+knitr::knit_hooks$set(chunk = function(x, options) {
+  x <- def.chunk.hook(x, options)
+  paste0("\n \\", "tiny","\n\n", x, "\n\n \\tiny")})
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+```{r}
+#| echo: TRUE
+
+# Create a fake dataset
+
+set.seed(123)
+n <- 250
+
+fake_survey <- tibble(
+  gender = sample(c("Male", "Female"), n, replace = TRUE),
+  educ   = sample(c("No college", "College"), n, replace = TRUE),
+  party = ifelse(educ == "College",
+                 sample(c("D", "R", "I"), n, replace = TRUE, prob = c(0.55, 0.35, 0.10)),
+                 sample(c("D", "R", "I"), n, replace = TRUE, prob = c(0.35, 0.55, 0.10))),
+  support_min_wage    = rnorm(n) + 4 * (party == "D") - 2 * (party == "R") + 0.3 * (gender == "Female"),
+  support_debt_relief = rnorm(n) + 2 * (party == "D") - 1 * (party == "R") + 3 * (educ == "College"),
+ ft_health_care = round(50 + 15 * (rnorm(n) - 5 * (party == "R") + 0.3 * (gender == "Female") + 3 * (educ == "College") + 2 * (party == "R") * (educ == "College"))),
+) 
+```
+
+## Task 1: Create a model 
+
+#### A. Build a basic model 
+
+The goal is to look at the effect of party on one of the following:
+
+1.  feeling thermometer for health care
+
+2.  support for debt relief
+
+3.  support for minimum wage.
+
+Identify the treatment and independent variables and build a basic model.
+
+```{r}
+#| echo: TRUE
+
+
+
+```
+
+#### B. Build a multivariate model 
+
+Identify the treatment and independent variables and control varaibles and build a mulitivariate model.
+
+```{r}
+#| echo = TRUE
+
+```
+
+#### C. Build a multivariate model with an interaction
+
+Using your multivariate model add an interaction effect.
+
+```{r}
+#| echo = TRUE
+
+```
+
+## Task 2: Subset the data based on time periods and compare
+
+#### A. Create a dummy variable for the time periods
+
+Just run the following code -\>
+
+```{r}
+#| echo: TRUE
+
+# Create a fake dataset
+
+n <- 4000
+
+fake_survey_2 <- tibble(
+  year = sample(1974:2026, n, replace = TRUE), 
+  gender = sample(c("Male", "Female"), n, replace = TRUE),
+  educ   = sample(c("No college", "College"), n, replace = TRUE),
+party  = ifelse(educ == "College" & year >= 2000,
+                  sample(c("D", "R", "I"), n, replace = TRUE, prob = c(0.55, 0.35, 0.10)),
+                  sample(c("D", "R", "I"), n, replace = TRUE, prob = c(0.45, 0.45, 0.10))),
+  support_min_wage    = rnorm(n) + 4 * (party == "D") - 2 * (party == "R") + 0.3 * (gender == "Female"),
+  support_debt_relief = rnorm(n) + 2 * (party == "D") - 1 * (party == "R") + 3 * (educ == "College"),
+  ft_health_care = round(50 + 15 * (rnorm(n) - 5 * (party == "R") + 0.3 * (gender == "Female") +
+                        3 * (educ == "College") +   2 * (party == "D") * (educ == "College") * (year >= 2000)))
+) 
+
+```
+
+Now build the dummy variable
+
+```{r}
+#| echo: TRUE
+
+
+```
+
+#### B. Now build a model 
+
+Now build a multivariate model with the new dummy variable as an additional interaction.
+
+```{r}
+#| echo = TRUE
+
+
+```
+

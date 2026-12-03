@@ -1,0 +1,291 @@
+---
+title: "Project Part 2 Practice"
+author: "Haley Daarstad"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+```{r}
+#| label = "setup",
+#| include = FALSE
+knitr::opts_chunk$set(echo = FALSE)
+
+
+options(scipen = 999)  # turns off scientific notations like 1e+40
+
+rm(list=ls(all=TRUE))
+
+library(tidyverse)
+library(emmeans)
+library(sjPlot)
+library(zoo)
+library(patchwork)
+library(scales)
+library(plotly)
+library(psych)
+library(forcats)
+
+
+def.chunk.hook  <- knitr::knit_hooks$get("chunk")
+knitr::knit_hooks$set(chunk = function(x, options) {
+  x <- def.chunk.hook(x, options)
+  paste0("\n \\", "tiny","\n\n", x, "\n\n \\tiny")})
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+```{r}
+#| echo: TRUE
+
+# Create a fake dataset
+
+set.seed(123)
+n <- 250
+
+fake_survey <- tibble(
+  gender = sample(c("Male", "Female"), n, replace = TRUE),
+  educ   = sample(c("No college", "College"), n, replace = TRUE),
+  party = ifelse(educ == "College",
+                 sample(c("D", "R", "I"), n, replace = TRUE, prob = c(0.55, 0.35, 0.10)),
+                 sample(c("D", "R", "I"), n, replace = TRUE, prob = c(0.35, 0.55, 0.10))),
+  support_min_wage    = rnorm(n) + 4 * (party == "D") - 2 * (party == "R") + 0.3 * (gender == "Female"),
+  support_debt_relief = rnorm(n) + 2 * (party == "D") - 1 * (party == "R") + 3 * (educ == "College"),
+ ft_health_care = round(50 + 15 * (rnorm(n) - 5 * (party == "R") + 0.3 * (gender == "Female") + 3 * (educ == "College") + 2 * (party == "R") * (educ == "College"))),
+) 
+```
+
+## Task 1: Create a model 
+
+#### A. Build a basic model 
+
+The goal is to look at the effect of party on one of the following:
+
+1.  feeling thermometer for health care
+
+2.  support for debt relief
+
+3.  support for minimum wage.
+
+Identify the treatment and independent variables and build a basic model.
+
+```{r}
+#| echo: TRUE
+
+
+reg1 <- lm(ft_health_care ~ party, data = fake_survey)
+summary(reg1)
+```
+
+Data Visual Example:
+
+```{r}
+#| echo = TRUE
+
+lines <- tibble(
+  party = c("D", "I", "R"),
+  mean  = c(coef(reg1)[1],
+            coef(reg1)[1] + coef(reg1)["partyI"],
+            coef(reg1)[1] + coef(reg1)["partyR"])
+)
+
+p1 <- ggplot(fake_survey, aes(x = party, y = ft_health_care, color = party)) +
+  ggbeeswarm::geom_beeswarm(alpha = .5) +
+  geom_line(data = lines, aes(x = party, y = mean, group = 1),
+            linewidth = 2, color = "black", inherit.aes = FALSE) +
+  geom_point(data = lines, aes(x = party, y = mean), size = 5,
+             color = "black", inherit.aes = FALSE) +
+  scale_color_manual(values = c("D" = "blue", "I" = "darkgray", "R" = "red")) +
+  scale_x_discrete(labels = c("D" = "Democrat", "I" = "Independent", "R" = "Republican")) +
+  theme(legend.position = "none") +
+  labs(x = "Party ID",
+       y = "Feeling thermometer: health care")
+
+p1
+```
+
+#### B. Build a multivariate model 
+
+Identify the treatment and independent variables and control varaibles and build a mulitivariate model.
+
+```{r}
+#| echo = TRUE
+reg2 <- lm(ft_health_care ~ party + gender + educ, data = fake_survey)
+summary(reg2)
+```
+
+Data Visual Example:
+
+```{r}
+#| echo = TRUE
+
+lines <- tibble(
+  party = c("D", "I", "R"),
+  mean  = c(coef(reg2)[1],
+            coef(reg2)[1] + coef(reg2)["partyI"],
+            coef(reg2)[1] + coef(reg2)["partyR"])
+)
+
+p2 <- ggplot(fake_survey, aes(x = party, y = ft_health_care, fill = party)) +
+  geom_violin(alpha = .5, color =NA) +
+  geom_line(data = lines, aes(x = party, y = mean, group = 1),
+            linewidth = 2, color = "black", inherit.aes = FALSE) +
+  geom_point(data = lines, aes(x = party, y = mean), size = 5,
+             color = "black", inherit.aes = FALSE) +
+  scale_fill_manual(values = c("D" = "blue", "I" = "darkgray", "R" = "red")) +
+  scale_x_discrete(labels = c("D" = "Democrat", "I" = "Independent", "R" = "Republican")) +
+  theme(legend.position = "none") +
+  labs(x = "Party ID",
+       y = "Feeling thermometer: health care")
+
+p2
+
+```
+
+#### C. Build a multivariate model with an interaction
+
+Using your multivariate model add an interaction effect.
+
+```{r}
+#| echo = TRUE
+reg3 <- lm(ft_health_care ~ party*educ + gender, data = fake_survey)
+summary(reg3)
+```
+
+Data Visual Example:
+
+```{r}
+#| echo = TRUE
+# Predicted means for each party x education group
+lines <- fake_survey %>%
+  mutate(pred = predict(reg3)) %>%
+  group_by(party, educ) %>%
+  summarise(mean = mean(pred), .groups = "drop")
+
+p3 <- ggplot(fake_survey, aes(x = party, y = ft_health_care, color = party)) +
+  ggbeeswarm::geom_quasirandom(alpha = 0.5, size = 0.8) +
+  geom_line(data = lines, aes(x = party, y = mean, group = 1),
+            linewidth = 1, color = "black", inherit.aes = FALSE) +
+  geom_point(data = lines, aes(x = party, y = mean), size = 3,
+             color = "black", inherit.aes = FALSE) +
+  facet_wrap(~ educ) +
+  scale_color_manual(values = c("D" = "blue", "I" = "darkgray", "R" = "red")) +
+  scale_x_discrete(labels = c("D" = "Democrat", "I" = "Independent", "R" = "Republican")) +
+  theme(legend.position = "none") +
+  labs(x = "Party ID",
+       y = "Feeling thermometer: Health Care")
+
+p3
+
+
+```
+
+Another plot example:
+
+```{r}
+#| echo = TRUE
+
+coefs <- emmeans(reg3, ~ party | educ) |>
+  confint() |>
+  as.data.frame()
+
+p4 <-  ggplot(coefs, aes(x = party, y = emmean, color = educ)) +
+  geom_pointrange(aes(ymin = lower.CL, ymax = upper.CL),
+                  position = position_dodge(width = 0.5), size = 0.3) +
+  scale_x_discrete(labels = c("D" = "Democrat", "I" = "Independent", "R" = "Republican")) +
+  scale_color_manual(values = c("College" = "darkblue", "No college" = "purple")) +
+  labs(x = "Party ID",
+       y = "Predicted health care thermometer\n(95% CI)",
+       color = "Education") +
+  theme(legend.position = "bottom")
+
+p4
+```
+
+## Task 2: Subset the data based on time periods and compare
+
+#### A. Create a dummy variable for the time periods
+
+Just run the following code -\>
+
+```{r}
+#| echo: TRUE
+
+# Create a fake dataset
+
+n <- 4000
+
+fake_survey_2 <- tibble(
+  year = sample(1974:2026, n, replace = TRUE), 
+  gender = sample(c("Male", "Female"), n, replace = TRUE),
+  educ   = sample(c("No college", "College"), n, replace = TRUE),
+party  = ifelse(educ == "College" & year >= 2000,
+                  sample(c("D", "R", "I"), n, replace = TRUE, prob = c(0.55, 0.35, 0.10)),
+                  sample(c("D", "R", "I"), n, replace = TRUE, prob = c(0.45, 0.45, 0.10))),
+  support_min_wage    = rnorm(n) + 4 * (party == "D") - 2 * (party == "R") + 0.3 * (gender == "Female"),
+  support_debt_relief = rnorm(n) + 2 * (party == "D") - 1 * (party == "R") + 3 * (educ == "College"),
+  ft_health_care = round(50 + 15 * (rnorm(n) - 5 * (party == "R") + 0.3 * (gender == "Female") +
+                        3 * (educ == "College") +   2 * (party == "D") * (educ == "College") * (year >= 2000)))
+) 
+
+```
+
+Now build the dummy variable
+
+```{r}
+#| echo: TRUE
+
+fake_survey_2 <- fake_survey_2 |>
+  mutate(dummy = case_when(
+    year >=2000 ~ "2000s",
+    year < 2000 ~ "Old"
+  ))
+```
+
+#### B. Now build a model 
+
+Now build a multivariate model with the new dummy variable as an additional interaction.
+
+```{r}
+#| echo = TRUE
+
+reg4 <- lm( ft_health_care ~ party*dummy*educ + gender, data = fake_survey_2)
+summary(reg4)
+
+```
+
+Data Visual Example:
+
+```{r}
+#| echo = TRUE
+
+lines <- fake_survey_2 %>%
+  mutate(pred = predict(reg4)) %>%
+  group_by(party, dummy, educ) %>%
+  summarise(mean = mean(pred), .groups = "drop")
+
+p5 <- ggplot(fake_survey_2, aes(x = party, y = ft_health_care,
+                                color = interaction(party, educ), group = educ)) +
+  ggbeeswarm::geom_quasirandom(alpha = 0.6, size = 0.8, dodge.width = 0.8) +
+ geom_line(data = lines, aes(x = party, y = mean, group = educ, linetype = educ),
+            linewidth = 1, color = "black", position = position_dodge(width = 0.8),
+            inherit.aes = FALSE) +
+  geom_point(data = lines, aes(x = party, y = mean, group = educ),
+             size = 2.5, color = "black", position = position_dodge(width = 0.8),
+             inherit.aes = FALSE) +
+  facet_wrap(~ dummy) +
+  scale_color_manual(values = c(
+    "D.College" = "darkblue",   "D.No college" = "lightblue",
+    "I.College" = "darkgray",    "I.No college" = "gray",
+    "R.College" = "darkred",    "R.No college" = "salmon"),
+    guide = "none") +
+  scale_linetype_manual(values = c("College" = "solid", "No college" = "dashed")) +
+  scale_x_discrete(labels = c("D" = "Democrat", "I" = "Independent", "R" = "Republican")) +
+  labs(x = "Party ID",
+       y = "Feeling thermometer: health care\n(0-100)",
+       linetype = "Education") +
+  theme(legend.position = "bottom")
+
+p5
+
+```

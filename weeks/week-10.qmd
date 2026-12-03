@@ -1,30 +1,32 @@
 ---
 title: "Week 6"
-subtitle: "Final Presentations"
+subtitle: "Modeling III"
 editor: visual
 ---
 
 ::: callout-important
-PRESENTATION - Mon, July 27
+Last section of the quarter
 
-PROJECT DUE - Wed, July 29
+No office hours during finals week
 :::
 
 ## Prepare
 
-Prepare for your presentation Monday and your project due Wednesday.
+Linear Regression in R: <https://www.modernstatisticswithr.com/regression.html>
 
-## Participate
+Interactions: <https://statisticsbyjim.com/regression/interaction-effects/>
 
-No lectures
+Confounding: <https://shklinkenberg.github.io/Statistical-Inference/10-confounding.html>
 
-## Practice
+## Lectures
 
-No application exercises
+🖥️ [Lecture 10 : Modeling III](/slides/lec-10.html)
 
-## Perform
+## Handout
 
-No lab
+📝 [Download the Project 2 Practice handout (.qmd)](../files/Project2_Practice.qmd){download="project1-practice.qmd"}
+
+📝 [Example Project 2 Practice](../files/Project2_Practice_emptyshell.qmd){download="project1-practice.qmd"}
 
 # We made it!!
 
