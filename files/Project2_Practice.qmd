@@ -55,9 +55,9 @@ fake_survey <- tibble(
 ) 
 ```
 
-## Task 1: Create a model 
+## Task 1: Create a model
 
-#### A. Build a basic model 
+#### A. Build a basic model
 
 The goal is to look at the effect of party on one of the following:
 
@@ -104,7 +104,7 @@ p1 <- ggplot(fake_survey, aes(x = party, y = ft_health_care, color = party)) +
 p1
 ```
 
-#### B. Build a multivariate model 
+#### B. Build a multivariate model
 
 Identify the treatment and independent variables and control varaibles and build a mulitivariate model.
 
@@ -242,7 +242,7 @@ fake_survey_2 <- fake_survey_2 |>
   ))
 ```
 
-#### B. Now build a model 
+#### B. Now build a model
 
 Now build a multivariate model with the new dummy variable as an additional interaction.
 

@@ -24,9 +24,9 @@ Confounding: <https://shklinkenberg.github.io/Statistical-Inference/10-confoundi
 
 ## Handout
 
-📝 [Download the Project 2 Practice handout (.qmd)](../files/Project2_Practice.qmd){download="project1-practice.qmd"}
+📝 [Download the Project 2 Practice handout](../files/Project2_Practice_emptyshell.qmd){download="project1-practice.qmd"}
 
-📝 [Example Project 2 Practice](../files/Project2_Practice_emptyshell.qmd){download="project1-practice.qmd"}
+📝 [Example Project 2 Practice](../files/Project2_Practice.qmd){download="project1-practice.qmd"}
 
 # We made it!!
 

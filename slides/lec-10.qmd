@@ -357,7 +357,7 @@ Satisfaction = Food Condiment Food\*Condiment
 
 -   It is multiplying south and income to estimate their effect on Divorce.
 
--   It's the difference between slopes between low income *in the south and outside the south.*
+-   It's the difference between slopes of low income *in the south and outside the south.*
 
 ## Visualizing the Interaction
 

@@ -158,7 +158,7 @@
     "href": "weeks/week-10.html#handout",
     "title": "Week 6",
     "section": "Handout",
-    "text": "Handout\n📝 Download the Project 2 Practice handout (.qmd)\n📝 Example Project 2 Practice",
+    "text": "Handout\n📝 Download the Project 2 Practice handout\n📝 Example Project 2 Practice",
     "crumbs": [
       "Weekly materials",
       "Week 10"
@@ -1917,7 +1917,7 @@
     "href": "slides/lec-10.html#the-results",
     "title": "Modeling III",
     "section": "The results",
-    "text": "The results\nPerfect! Naive model is confounded; but controlling for the South, we get pretty close to the truth (0 effect)\n\n\n\n\n\nNaive modelControl South\n\n\n\n(Intercept)11.724 ***19.223 ***\n\n(1.579)   (1.457)   \n\nwaffle0.503 ***0.053    \n\n(0.060)   (0.072)   \n\nsouth        7.405 ***\n\n        (0.977)   \n\nnobs50        50        \n\n*** p &lt; 0.001; ** p &lt; 0.01; * p &lt; 0.05."
+    "text": "The results\nPerfect! Naive model is confounded; but controlling for the South, we get pretty close to the truth (0 effect)\n\n\n\n\n\nNaive modelControl South\n\n\n\n(Intercept)12.612 ***22.473 ***\n\n(1.949)   (1.290)   \n\nwaffle0.445 ***-0.125 *  \n\n(0.076)   (0.062)   \n\nsouth        9.569 ***\n\n        (0.807)   \n\nnobs50        50        \n\n*** p &lt; 0.001; ** p &lt; 0.01; * p &lt; 0.05."
   },
   {
     "objectID": "slides/lec-10.html#whats-going-on",
@@ -1994,7 +1994,7 @@
     "href": "slides/lec-10.html#the-results-1",
     "title": "Modeling III",
     "section": "The results",
-    "text": "The results\n\n\n\n\n\ntermestimatestd.errorstatisticp.value\n\n\n\n(Intercept)19.6   0.442 44.4  6.28e-175\n\nwaffle0.02520.02061.22 0.222    \n\nsouth7.62  0.328 23.3  1.92e-81 \n\nincomeLow-0.183 0.242 -0.7590.448    \n\nsouth:incomeLow3.87  0.35  11    1.82e-25"
+    "text": "The results\n\n\n\n\n\ntermestimatestd.errorstatisticp.value\n\n\n\n(Intercept)19.9    0.507 39.2  5.9e-154\n\nwaffle-0.003930.0236-0.1670.868   \n\nsouth8.41   0.338 24.8  4.34e-89\n\nincomeLow0.207  0.256 0.8110.418   \n\nsouth:incomeLow3.67   0.364 10.1  6.16e-22"
   },
   {
     "objectID": "slides/lec-10.html#whats-going-on-2",
@@ -2008,7 +2008,7 @@
     "href": "slides/lec-10.html#whats-going-on-3",
     "title": "Modeling III",
     "section": "What’s going on?",
-    "text": "What’s going on?\n\nlm() is estimating \\(South \\times Income\\rightarrow Divorce\\), \\(South \\rightarrow Divorce\\), and \\(Income \\rightarrow Divorce\\)\nIt is multiplying south and income to estimate their effect on Divorce.\nIt’s the difference between slopes between low income in the south and outside the south."
+    "text": "What’s going on?\n\nlm() is estimating \\(South \\times Income\\rightarrow Divorce\\), \\(South \\rightarrow Divorce\\), and \\(Income \\rightarrow Divorce\\)\nIt is multiplying south and income to estimate their effect on Divorce.\nIt’s the difference between slopes of low income in the south and outside the south."
   },
   {
     "objectID": "slides/lec-10.html#visualizing-the-interaction",
@@ -2036,7 +2036,7 @@
     "href": "slides/lec-10.html#interpretation",
     "title": "Modeling III",
     "section": "Interpretation",
-    "text": "Interpretation\nThe gap between divorce rates is 4 units higher in low income than high income cities in the south.\nThere is no to little difference in low income than high income cities outside of the south.\nEssentially, income only matters in the south.\n\n\n\n\n\ntermestimatestd.errorstatisticp.value\n\n\n\n(Intercept)19.6   0.442 44.4  6.28e-175\n\nwaffle0.02520.02061.22 0.222    \n\nsouth7.62  0.328 23.3  1.92e-81 \n\nincomeLow-0.183 0.242 -0.7590.448    \n\nsouth:incomeLow3.87  0.35  11    1.82e-25"
+    "text": "Interpretation\nThe gap between divorce rates is 4 units higher in low income than high income cities in the south.\nThere is no to little difference in low income than high income cities outside of the south.\nEssentially, income only matters in the south.\n\n\n\n\n\ntermestimatestd.errorstatisticp.value\n\n\n\n(Intercept)19.9    0.507 39.2  5.9e-154\n\nwaffle-0.003930.0236-0.1670.868   \n\nsouth8.41   0.338 24.8  4.34e-89\n\nincomeLow0.207  0.256 0.8110.418   \n\nsouth:incomeLow3.67   0.364 10.1  6.16e-22"
   },
   {
     "objectID": "slides/lec-3.html#graph-4-the-barplot",
